@@ -78,6 +78,12 @@
       "require": "./dist/semiotic-utils.min.js",
       "default": "./dist/semiotic-utils.module.min.js"
     },
+    "./core": {
+      "types": "./dist/semiotic-core.d.ts",
+      "import": "./dist/semiotic-core.module.min.js",
+      "require": "./dist/semiotic-core.min.js",
+      "default": "./dist/semiotic-core.module.min.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
