@@ -1,0 +1,566 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1775377594192,
+  "projectRoot": "/Users/chenyizhou/projects/semiotic-native",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      },
+      {
+        "name": "TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "tsconfig.json"
+        ]
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "@playwright/test",
+        "version": "1.17.1",
+        "category": "testing"
+      },
+      {
+        "name": "esbuild",
+        "version": "0.27.4",
+        "category": "build"
+      },
+      {
+        "name": "parcel",
+        "version": "2.16.4",
+        "category": "build"
+      },
+      {
+        "name": "react",
+        "version": "18.1.0",
+        "category": "frontend"
+      },
+      {
+        "name": "react-dom",
+        "version": "18.1.0",
+        "category": "frontend"
+      },
+      {
+        "name": "rollup",
+        "version": "4.59.0",
+        "category": "build"
+      },
+      {
+        "name": "vitest",
+        "version": "4.0.18",
+        "category": "testing"
+      }
+    ],
+    "packageManager": "npm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": "npm run build",
+    "testCommand": "npm test",
+    "lintCommand": "npm run lint",
+    "devCommand": "npm run start",
+    "scripts": {
+      "start": "parcel serve --target website --port 3000",
+      "build": "parcel build --target website",
+      "build:analyze": "node scripts/build.mjs --analyze",
+      "build:prod": "node scripts/build.mjs --production",
+      "test": "vitest run",
+      "pretest:dist": "node scripts/build.mjs",
+      "test:dist": "playwright test",
+      "bench": "vitest bench",
+      "bench:ui": "vitest bench --ui",
+      "bench:baseline": "vitest bench --run && node scripts/save-baseline.js",
+      "bench:compare": "vitest bench --run && node scripts/compare-baseline.js",
+      "serve-examples": "npm run dist && parcel serve integration-tests/index.html integration-tests/xy-examples/index.html integration-tests/ordinal-examples/index.html integration-tests/network-examples/index.html integration-tests/hoc-legend-examples/index.html integration-tests/coordinated-examples/index.html integration-tests/accessibility-examples/index.html integration-tests/geo-examples/index.html integration-tests/realtime-examples/index.html integration-tests/streaming-regression-examples/index.html --dist-dir .parcel-cache/integration-tests",
+      "serve-examples:ci": "parcel serve integration-tests/index.html integration-tests/xy-examples/index.html integration-tests/ordinal-examples/index.html integration-tests/network-examples/index.html integration-tests/hoc-legend-examples/index.html integration-tests/coordinated-examples/index.html integration-tests/accessibility-examples/index.html integration-tests/geo-examples/index.html integration-tests/realtime-examples/index.html integration-tests/streaming-regression-examples/index.html --dist-dir .parcel-cache/integration-tests",
+      "dist": "node scripts/build.mjs",
+      "dist:prod": "node scripts/build.mjs --production",
+      "lint": "eslint src",
+      "lint:fix": "eslint src --fix",
+      "create-release-branch": "sh ./scripts/create-release-branch.sh",
+      "publish-release": "sh ./scripts/publish-release.sh",
+      "clean": "rm -rf .parcel-cache docs/build dist && echo 'All caches and build artifacts cleared'",
+      "website:clean": "npm run clean && npm run dist:prod",
+      "docs:dev": "parcel serve --target website --no-cache --port 3000",
+      "website:start": "npm run dist:prod && npm run docs:api:json && parcel serve --target website --no-cache",
+      "website:start:clean": "npm run clean && npm run dist:prod && parcel serve --target website --no-cache",
+      "generate:ssr-gallery": "npx tsx scripts/ssr-gallery.tsx > docs/public/ssr-gallery.html 2>/dev/null",
+      "website:build": "npm run dist:prod && npm run docs:api:json && npm run generate:ssr-gallery && parcel build --target website && node scripts/prerender.mjs",
+      "build:mcp": "esbuild ai/mcp-server.ts --bundle --platform=node --target=node18 --format=cjs --outfile=ai/dist/mcp-server.js --external:react --external:react-dom --external:semiotic --external:semiotic/ai --external:semiotic/geo --banner:js='#!/usr/bin/env node'",
+      "docs:api": "typedoc",
+      "docs:api:json": "typedoc --json docs/public/api/api.json",
+      "typescript": "tsc --noEmit",
+      "size": "size-limit",
+      "check:schema": "node scripts/check-schema-freshness.js",
+      "release:check": "npm run lint && npm run typescript && npm run test && npm run check:schema && node scripts/build.mjs --production && npm pack --dry-run",
+      "prepublishOnly": "npm run lint && npm run typescript && npm run test && npm run check:schema && rm -rf dist && node scripts/build.mjs --production"
+    }
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": "type-based"
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "docs",
+      "scripts",
+      "src"
+    ],
+    "gitBranches": {
+      "defaultBranch": "main",
+      "branchingStrategy": null
+    }
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "ai": {
+      "path": "ai",
+      "purpose": null,
+      "fileCount": 7,
+      "lastAccessed": 1775377594176,
+      "keyFiles": [
+        "cli.js",
+        "componentRegistry.ts",
+        "examples.md",
+        "mcp-server.ts",
+        "renderHOCToSVG.tsx"
+      ]
+    },
+    "benchmarks": {
+      "path": "benchmarks",
+      "purpose": null,
+      "fileCount": 0,
+      "lastAccessed": 1775377594177,
+      "keyFiles": []
+    },
+    "docs": {
+      "path": "docs",
+      "purpose": "Documentation",
+      "fileCount": 3,
+      "lastAccessed": 1775377594180,
+      "keyFiles": [
+        "README.md"
+      ]
+    },
+    "integration-tests": {
+      "path": "integration-tests",
+      "purpose": null,
+      "fileCount": 15,
+      "lastAccessed": 1775377594180,
+      "keyFiles": [
+        "accessibility.spec.ts",
+        "brush-selection.spec.ts",
+        "canvas-test.html",
+        "coordinated-views.spec.ts",
+        "debug-canvas-scatter.spec.ts"
+      ]
+    },
+    "rules": {
+      "path": "rules",
+      "purpose": null,
+      "fileCount": 1,
+      "lastAccessed": 1775377594180,
+      "keyFiles": [
+        "semiotic.mdc"
+      ]
+    },
+    "scripts": {
+      "path": "scripts",
+      "purpose": "Build/utility scripts",
+      "fileCount": 9,
+      "lastAccessed": 1775377594181,
+      "keyFiles": [
+        "add-legend-to-hocs.sh",
+        "build.mjs",
+        "check-schema-freshness.js",
+        "compare-baseline.js",
+        "create-release-branch.sh"
+      ]
+    },
+    "src": {
+      "path": "src",
+      "purpose": "Source code",
+      "fileCount": 1,
+      "lastAccessed": 1775377594181,
+      "keyFiles": [
+        "setupTests.ts"
+      ]
+    },
+    "ai/dist": {
+      "path": "ai/dist",
+      "purpose": "Distribution/build output",
+      "fileCount": 3,
+      "lastAccessed": 1775377594181,
+      "keyFiles": [
+        "componentRegistry.js",
+        "mcp-server.js",
+        "renderHOCToSVG.js"
+      ]
+    },
+    "docs/public": {
+      "path": "docs/public",
+      "purpose": "Public files",
+      "fileCount": 8,
+      "lastAccessed": 1775377594181,
+      "keyFiles": [
+        "index.html",
+        "llms-full.txt",
+        "llms.txt"
+      ]
+    },
+    "docs/src": {
+      "path": "docs/src",
+      "purpose": "Source code",
+      "fileCount": 11,
+      "lastAccessed": 1775377594181,
+      "keyFiles": [
+        "App.js",
+        "DocumentFrame.js",
+        "IndexPages.js"
+      ]
+    },
+    "src/__tests__": {
+      "path": "src/__tests__",
+      "purpose": "Test files",
+      "fileCount": 1,
+      "lastAccessed": 1775377594182,
+      "keyFiles": [
+        "prop-permutation-smoke.test.tsx"
+      ]
+    },
+    "src/components": {
+      "path": "src/components",
+      "purpose": "UI components",
+      "fileCount": 28,
+      "lastAccessed": 1775377594182,
+      "keyFiles": [
+        "Annotation.test.jsx",
+        "Annotation.tsx",
+        "CategoryColors.test.tsx"
+      ]
+    },
+    "src/vendor": {
+      "path": "src/vendor",
+      "purpose": "Third-party code",
+      "fileCount": 1,
+      "lastAccessed": 1775377594182,
+      "keyFiles": [
+        "VENDORING.md"
+      ]
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "",
+      "accessCount": 16,
+      "lastAccessed": 1775402948913,
+      "type": "directory"
+    },
+    {
+      "path": "src/components/stream/StreamXYFrame.tsx",
+      "accessCount": 10,
+      "lastAccessed": 1775400151517,
+      "type": "file"
+    },
+    {
+      "path": "package.json",
+      "accessCount": 7,
+      "lastAccessed": 1775398548211,
+      "type": "file"
+    },
+    {
+      "path": "src/components/stream/PipelineStore.ts",
+      "accessCount": 6,
+      "lastAccessed": 1775394292632,
+      "type": "file"
+    },
+    {
+      "path": "src/components/stream/canvasSetup.ts",
+      "accessCount": 5,
+      "lastAccessed": 1775392701733,
+      "type": "file"
+    },
+    {
+      "path": "src/components/stream/types.ts",
+      "accessCount": 5,
+      "lastAccessed": 1775392736639,
+      "type": "file"
+    },
+    {
+      "path": "src/components/stream/renderers/types.ts",
+      "accessCount": 4,
+      "lastAccessed": 1775392701212,
+      "type": "file"
+    },
+    {
+      "path": "src/components/stream/renderers/lineCanvasRenderer.ts",
+      "accessCount": 4,
+      "lastAccessed": 1775392706473,
+      "type": "file"
+    },
+    {
+      "path": "src/components/stream/CanvasHitTester.ts",
+      "accessCount": 3,
+      "lastAccessed": 1775394291758,
+      "type": "file"
+    },
+    {
+      "path": "src/components/stream/SceneGraph.ts",
+      "accessCount": 3,
+      "lastAccessed": 1775394293578,
+      "type": "file"
+    },
+    {
+      "path": "src/components/stream/StreamOrdinalFrame.tsx",
+      "accessCount": 3,
+      "lastAccessed": 1775400119036,
+      "type": "file"
+    },
+    {
+      "path": "src/components/stream/renderers",
+      "accessCount": 3,
+      "lastAccessed": 1775400143784,
+      "type": "directory"
+    },
+    {
+      "path": "src/components/stream/SVGOverlay.tsx",
+      "accessCount": 2,
+      "lastAccessed": 1775377837941,
+      "type": "file"
+    },
+    {
+      "path": "src/components/semiotic.ts",
+      "accessCount": 2,
+      "lastAccessed": 1775390593473,
+      "type": "file"
+    },
+    {
+      "path": "src/components/stream/SceneToSVG.tsx",
+      "accessCount": 2,
+      "lastAccessed": 1775390605838,
+      "type": "file"
+    },
+    {
+      "path": "src/components",
+      "accessCount": 2,
+      "lastAccessed": 1775392371150,
+      "type": "directory"
+    },
+    {
+      "path": "src/components/charts/shared/hatchPattern.ts",
+      "accessCount": 2,
+      "lastAccessed": 1775392639228,
+      "type": "file"
+    },
+    {
+      "path": "src/components/stream/renderers/pointCanvasRenderer.ts",
+      "accessCount": 2,
+      "lastAccessed": 1775392706754,
+      "type": "file"
+    },
+    {
+      "path": "src/components/stream/renderers/barCanvasRenderer.ts",
+      "accessCount": 2,
+      "lastAccessed": 1775392707662,
+      "type": "file"
+    },
+    {
+      "path": "src/components/stream/renderers/areaCanvasRenderer.ts",
+      "accessCount": 2,
+      "lastAccessed": 1775392707912,
+      "type": "file"
+    },
+    {
+      "path": "src/components/charts/xy/LineChart.tsx",
+      "accessCount": 2,
+      "lastAccessed": 1775392736691,
+      "type": "file"
+    },
+    {
+      "path": "src/components/charts/ordinal/BarChart.tsx",
+      "accessCount": 2,
+      "lastAccessed": 1775400139587,
+      "type": "file"
+    },
+    {
+      "path": "src/components/ChartContainer.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1775377635204,
+      "type": "file"
+    },
+    {
+      "path": "README.md",
+      "accessCount": 1,
+      "lastAccessed": 1775377646845,
+      "type": "file"
+    },
+    {
+      "path": "OUTSTANDING_WORK.md",
+      "accessCount": 1,
+      "lastAccessed": 1775377647682,
+      "type": "file"
+    },
+    {
+      "path": ".mcp.json",
+      "accessCount": 1,
+      "lastAccessed": 1775377649965,
+      "type": "file"
+    },
+    {
+      "path": "CLAUDE.md",
+      "accessCount": 1,
+      "lastAccessed": 1775377652471,
+      "type": "file"
+    },
+    {
+      "path": "src/components/stream/renderers/heatmapCanvasRenderer.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775377851889,
+      "type": "file"
+    },
+    {
+      "path": "src/components/stream/renderers/renderPulse.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775377855391,
+      "type": "file"
+    },
+    {
+      "path": "src/components/stream/renderers/networkArcRenderer.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775377857813,
+      "type": "file"
+    },
+    {
+      "path": "src/components/stream/renderers/connectorCanvasRenderer.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775377858042,
+      "type": "file"
+    },
+    {
+      "path": "src/components/stream/renderers/geoCanvasRenderer.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775377862415,
+      "type": "file"
+    },
+    {
+      "path": "src/components/export/exportChart.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775377862591,
+      "type": "file"
+    },
+    {
+      "path": "src/components/stream/renderers/networkCircleRenderer.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775377865667,
+      "type": "file"
+    },
+    {
+      "path": "src/components/stream/renderers/networkEdgeRenderer.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775377866298,
+      "type": "file"
+    },
+    {
+      "path": "src/components/stream/DataSourceAdapter.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775377894898,
+      "type": "file"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-04-05-react-native-skia-support-design.md",
+      "accessCount": 1,
+      "lastAccessed": 1775390220832,
+      "type": "file"
+    },
+    {
+      "path": "src/components/LinkedCharts.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1775390596966,
+      "type": "file"
+    },
+    {
+      "path": "src/components/CategoryColors.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1775390597310,
+      "type": "file"
+    },
+    {
+      "path": "src/components/charts/shared",
+      "accessCount": 1,
+      "lastAccessed": 1775390606311,
+      "type": "directory"
+    },
+    {
+      "path": "src/components/semiotic-xy.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775392371128,
+      "type": "file"
+    },
+    {
+      "path": "src/components/semiotic-ordinal.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775392371180,
+      "type": "file"
+    },
+    {
+      "path": "src/components/stream/useMediaPreferences.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775392374732,
+      "type": "file"
+    },
+    {
+      "path": "src/components/semiotic-utils.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775392374947,
+      "type": "file"
+    },
+    {
+      "path": "src/components/semiotic-data.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775392375257,
+      "type": "file"
+    },
+    {
+      "path": "src/components/semiotic-themes.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775392375836,
+      "type": "file"
+    },
+    {
+      "path": "src/components/semiotic-realtime.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775392378353,
+      "type": "file"
+    },
+    {
+      "path": "src/components/semiotic-network.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775392378947,
+      "type": "file"
+    },
+    {
+      "path": "src/components/semiotic-ai.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775392379414,
+      "type": "file"
+    },
+    {
+      "path": "src/components/semiotic-geo.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775392624525,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

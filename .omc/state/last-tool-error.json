@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"cd /Users/chenyizhou/projects/semiotic-native/packages/native && npx vitest run 2>&1\",\"timeout\":120000}",
+  "error": "Exit code 1\n\u001b[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.\u001b[39m\n\n RUN  v1.6.1 /Users/chenyizhou/projects/semiotic-native/packages/native\n\n ✓ src/adapter/__tests__/cssFontParser.test.ts  (8 tests) 2ms\n ✓ src/adapter/__tests__/cssColorParser.test.ts  (9 tests) 2ms\n ✓ src/charts/__tests__/LineChart.test.tsx  (4 tests) 2ms\n ✓ src/export/__tests__/exportNativeChart.test.ts  (4 tests) 2ms\n ✓ src/overla...",
+  "timestamp": "2026-04-05T15:37:57.738Z",
+  "retry_count": 1
+}
