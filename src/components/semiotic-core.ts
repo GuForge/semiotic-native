@@ -93,3 +93,37 @@ export type { BaseChartProps, AxisConfig, ChartAccessor } from "./charts/shared/
 // ── Coordinated views ─────────────────────────────────────────────────
 export { LinkedCharts } from "./LinkedCharts"
 export { CategoryColorProvider, useCategoryColors } from "./CategoryColors"
+
+// ── Ordinal types ─────────────────────────────────────────────────────
+export type {
+  OrdinalChartType,
+  OrdinalScales,
+  WedgeSceneNode,
+  BoxplotSceneNode,
+  DistributionStats,
+  ViolinSceneNode,
+  ConnectorSceneNode,
+  TrapezoidSceneNode,
+  OrdinalSceneNode,
+  OrdinalColumn,
+  OrdinalPipelineConfig,
+  StreamOrdinalFrameProps,
+  StreamOrdinalFrameHandle,
+  OrdinalLayout,
+  OrdinalRendererFn,
+} from "./stream/ordinalTypes"
+
+// ── Ordinal pipeline ──────────────────────────────────────────────────
+export { OrdinalPipelineStore } from "./stream/OrdinalPipelineStore"
+
+// ── Ordinal scene builders ────────────────────────────────────────────
+export type { OrdinalSceneContext, SceneBuilderFn } from "./stream/ordinalSceneBuilders/types"
+export { buildBarScene, buildClusterBarScene } from "./stream/ordinalSceneBuilders/barScene"
+export { buildBarFunnelScene } from "./stream/ordinalSceneBuilders/barFunnelScene"
+export { buildConnectors } from "./stream/ordinalSceneBuilders/connectorScene"
+export { buildFunnelScene } from "./stream/ordinalSceneBuilders/funnelScene"
+export { buildPieScene } from "./stream/ordinalSceneBuilders/pieScene"
+export { buildPointScene, buildSwarmScene } from "./stream/ordinalSceneBuilders/pointScene"
+export { buildBoxplotScene, buildViolinScene, buildHistogramScene, buildRidgelineScene } from "./stream/ordinalSceneBuilders/statisticalScene"
+export { buildSwimlaneScene } from "./stream/ordinalSceneBuilders/swimlaneScene"
+export { buildTimelineScene } from "./stream/ordinalSceneBuilders/timelineScene"
