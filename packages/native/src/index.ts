@@ -16,6 +16,10 @@ export { NativeXYFrame } from "./frames/NativeXYFrame"
 export type { NativeXYFrameProps, NativeXYFrameHandle } from "./frames/NativeXYFrame"
 export { NativeOrdinalFrame } from "./frames/NativeOrdinalFrame"
 export type { NativeOrdinalFrameProps, NativeOrdinalFrameHandle } from "./frames/NativeOrdinalFrame"
+export { NativeNetworkFrame } from "./frames/NativeNetworkFrame"
+export type { NativeNetworkFrameProps, NativeNetworkFrameHandle } from "./frames/NativeNetworkFrame"
+export { NativeGeoFrame } from "./frames/NativeGeoFrame"
+export type { NativeGeoFrameProps, NativeGeoFrameHandle } from "./frames/NativeGeoFrame"
 export { useGestureHandlers } from "./frames/useGestureHandlers"
 export type { GestureCallbacks } from "./frames/useGestureHandlers"
 
@@ -80,6 +84,46 @@ export { LikertChart, buildLikertChartFrameProps } from "./charts/ordinal/Likert
 export type { LikertChartProps } from "./charts/ordinal/LikertChart"
 export { GaugeChart, buildGaugeChartFrameProps } from "./charts/ordinal/GaugeChart"
 export type { GaugeChartProps, GaugeThreshold } from "./charts/ordinal/GaugeChart"
+
+// Theme
+export { NativeThemeProvider, useNativeTheme, LIGHT_THEME, DARK_THEME } from "./theme/NativeThemeProvider"
+export type { NativeTheme, NativeThemeProviderProps } from "./theme/NativeThemeProvider"
+
+// Accessibility
+export { useNativeReducedMotion } from "./accessibility/useNativeReducedMotion"
+export { announceForAccessibility, describeDataPoint } from "./accessibility/announceUtils"
+export { AccessibleDataTable } from "./accessibility/AccessibleDataTable"
+export type { AccessibleDataTableProps } from "./accessibility/AccessibleDataTable"
+
+// Export
+export { exportChartAsPNG, exportChartAsSVG } from "./export/exportNativeChart"
+export type { ExportOptions } from "./export/exportNativeChart"
+
+// Charts — Network
+export { ForceDirectedGraph, buildForceDirectedGraphFrameProps } from "./charts/network/ForceDirectedGraph"
+export type { ForceDirectedGraphProps } from "./charts/network/ForceDirectedGraph"
+export { SankeyDiagram, buildSankeyDiagramFrameProps } from "./charts/network/SankeyDiagram"
+export type { SankeyDiagramProps } from "./charts/network/SankeyDiagram"
+export { ChordDiagram, buildChordDiagramFrameProps } from "./charts/network/ChordDiagram"
+export type { ChordDiagramProps } from "./charts/network/ChordDiagram"
+export { TreeDiagram, buildTreeDiagramFrameProps } from "./charts/network/TreeDiagram"
+export type { TreeDiagramProps } from "./charts/network/TreeDiagram"
+export { Treemap, buildTreemapFrameProps } from "./charts/network/Treemap"
+export type { TreemapProps } from "./charts/network/Treemap"
+export { CirclePack, buildCirclePackFrameProps } from "./charts/network/CirclePack"
+export type { CirclePackProps } from "./charts/network/CirclePack"
+export { OrbitDiagram, buildOrbitDiagramFrameProps } from "./charts/network/OrbitDiagram"
+export type { OrbitDiagramProps } from "./charts/network/OrbitDiagram"
+
+// Charts — Geo
+export { ChoroplethMap, buildChoroplethMapFrameProps } from "./charts/geo/ChoroplethMap"
+export type { ChoroplethMapProps } from "./charts/geo/ChoroplethMap"
+export { ProportionalSymbolMap, buildProportionalSymbolMapFrameProps } from "./charts/geo/ProportionalSymbolMap"
+export type { ProportionalSymbolMapProps } from "./charts/geo/ProportionalSymbolMap"
+export { FlowMap, buildFlowMapFrameProps } from "./charts/geo/FlowMap"
+export type { FlowMapProps } from "./charts/geo/FlowMap"
+export { DistanceCartogram, buildDistanceCartogramFrameProps } from "./charts/geo/DistanceCartogram"
+export type { DistanceCartogramProps } from "./charts/geo/DistanceCartogram"
 
 // Charts — Realtime
 export { RealtimeLineChart, buildRealtimeLineChartFrameProps } from "./charts/realtime/RealtimeLineChart"
