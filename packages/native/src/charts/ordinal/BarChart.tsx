@@ -26,11 +26,13 @@ export interface BarChartProps {
  */
 export function buildBarChartFrameProps(props: Omit<BarChartProps, "Skia">): Omit<NativeXYFrameProps, "Skia"> {
   const isHorizontal = props.orientation === "horizontal"
+  // Category accessor returns string, but NativeXYFrame expects number accessors.
+  // This will be properly handled when NativeOrdinalFrame is implemented in Phase 2.
   return {
     chartType: "bar",
     data: props.data,
-    xAccessor: isHorizontal ? (props.valueAccessor ?? "value") : (props.categoryAccessor ?? "category"),
-    yAccessor: isHorizontal ? (props.categoryAccessor ?? "category") : (props.valueAccessor ?? "value"),
+    xAccessor: (isHorizontal ? (props.valueAccessor ?? "value") : (props.categoryAccessor ?? "category")) as any,
+    yAccessor: (isHorizontal ? (props.categoryAccessor ?? "category") : (props.valueAccessor ?? "value")) as any,
     colorBy: props.colorBy,
     width: props.width ?? 600,
     height: props.height ?? 400,
