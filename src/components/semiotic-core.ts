@@ -127,3 +127,103 @@ export { buildPointScene, buildSwarmScene } from "./stream/ordinalSceneBuilders/
 export { buildBoxplotScene, buildViolinScene, buildHistogramScene, buildRidgelineScene } from "./stream/ordinalSceneBuilders/statisticalScene"
 export { buildSwimlaneScene } from "./stream/ordinalSceneBuilders/swimlaneScene"
 export { buildTimelineScene } from "./stream/ordinalSceneBuilders/timelineScene"
+
+// ── Network types ────────────────────────────────────────────────────
+export type {
+  TensionConfig,
+  RealtimeNode,
+  RealtimeEdge,
+  BezierPoint,
+  BezierCache,
+  Particle,
+  ParticleStyle,
+  EdgePush,
+  RealtimeNetworkFrameHandle,
+  RealtimeNetworkFrameProps,
+  NetworkChartType,
+  NetworkCircleNode,
+  NetworkRectNode,
+  NetworkArcNode,
+  NetworkLineEdge,
+  NetworkBezierEdge,
+  NetworkRibbonEdge,
+  NetworkCurvedEdge,
+  NetworkSceneNode,
+  NetworkSceneEdge,
+  NetworkLabel,
+  NetworkLayoutPlugin,
+  ThresholdAlertConfig,
+  NetworkPipelineConfig,
+  StreamNetworkFrameProps,
+  StreamNetworkFrameHandle,
+  NetworkRendererFn,
+} from "./stream/networkTypes"
+
+export { DEFAULT_TENSION_CONFIG, DEFAULT_PARTICLE_STYLE } from "./stream/networkTypes"
+
+// ── Network pipeline ─────────────────────────────────────────────────
+export { NetworkPipelineStore } from "./stream/NetworkPipelineStore"
+
+// ── Network hit testing ──────────────────────────────────────────────
+export { findNearestNetworkNode } from "./stream/NetworkCanvasHitTester"
+export type { NetworkHitResult } from "./stream/NetworkCanvasHitTester"
+
+// ── Network layout plugins ───────────────────────────────────────────
+export {
+  networkLayoutRegistry,
+  getLayoutPlugin,
+  forceLayoutPlugin,
+  sankeyLayoutPlugin,
+  chordLayoutPlugin,
+  hierarchyLayoutPlugin,
+  orbitLayoutPlugin,
+} from "./stream/layouts/index"
+
+// ── Network / hierarchy scene builders ───────────────────────────────
+export {
+  buildTreeScene,
+  buildRectScene,
+  buildCircleScene,
+  generateTreeEdgePath,
+} from "./stream/layouts/hierarchySceneBuilders"
+
+// ── Network hierarchy utils ──────────────────────────────────────────
+export {
+  DEPTH_PALETTE,
+  parseColor,
+  contrastTextColor,
+  resolveChildrenAccessor,
+  resolveNodeId,
+  resolveLabelFn,
+  resolveDefaultNodeSize,
+} from "./stream/layouts/hierarchyUtils"
+
+// ── Geo types ────────────────────────────────────────────────────────
+export type {
+  ProjectionProp,
+  ProjectionName,
+  ProjectionConfig,
+  GraticuleConfig,
+  DistanceCartogramConfig,
+  GeoAreaSceneNode,
+  GeoSceneNode,
+  GeoScales,
+  GeoPipelineConfig,
+  StreamGeoFrameProps,
+  StreamGeoFrameHandle,
+} from "./stream/geoTypes"
+
+// ── Geo pipeline ─────────────────────────────────────────────────────
+export { GeoPipelineStore } from "./stream/GeoPipelineStore"
+
+// ── Geo hit testing ──────────────────────────────────────────────────
+export { findNearestGeoNode } from "./stream/GeoCanvasHitTester"
+export type { GeoHitResult } from "./stream/GeoCanvasHitTester"
+
+// ── Geo tile rendering ───────────────────────────────────────────────
+export { TileCache, renderTiles } from "./stream/GeoTileRenderer"
+export type { TileURLTemplate, TileRenderOptions } from "./stream/GeoTileRenderer"
+
+// ── Geo particle pool ────────────────────────────────────────────────
+export { GeoParticlePool } from "./stream/GeoParticlePool"
+export type { GeoParticle, GeoParticleStyle } from "./stream/GeoParticlePool"
