@@ -1,0 +1,12 @@
+{"t":0,"agent":"aa93293","agent_type":"general-purpose","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a937a8d","agent_type":"general-purpose","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"aa93293","agent_type":"general-purpose","event":"agent_stop","success":true,"duration_ms":82131}
+{"t":0,"agent":"a937a8d","agent_type":"general-purpose","event":"agent_stop","success":true,"duration_ms":98600}
+{"t":0,"agent":"a23a152","agent_type":"general-purpose","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a8815f6","agent_type":"general-purpose","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a5673bc","agent_type":"general-purpose","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a5673bc","agent_type":"general-purpose","event":"agent_stop","success":true,"duration_ms":1811344}
+{"t":0,"agent":"a23a152","agent_type":"general-purpose","event":"agent_stop","success":true,"duration_ms":1854560}
+{"t":0,"agent":"a8815f6","agent_type":"general-purpose","event":"agent_stop","success":true,"duration_ms":1928176}
+{"t":0,"agent":"a82c4b7","agent_type":"general-purpose","event":"agent_start","parent_mode":"none"}
+{"t":0,"agent":"a82c4b7","agent_type":"general-purpose","event":"agent_stop","success":true,"duration_ms":131157}

@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"ls /Users/chenyizhou/projects/semiotic-native/packages/native/src/overlay/ 2>/dev/null\",\"description\":\"Check existing overlay directory\"}",
+  "error": "Exit code 1",
+  "timestamp": "2026-04-05T14:26:02.963Z",
+  "retry_count": 1
+}
