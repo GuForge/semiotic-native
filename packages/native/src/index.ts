@@ -14,6 +14,8 @@ export { NativeFrame } from "./frames/NativeFrame"
 export type { NativeFrameProps } from "./frames/NativeFrame"
 export { NativeXYFrame } from "./frames/NativeXYFrame"
 export type { NativeXYFrameProps, NativeXYFrameHandle } from "./frames/NativeXYFrame"
+export { NativeOrdinalFrame } from "./frames/NativeOrdinalFrame"
+export type { NativeOrdinalFrameProps, NativeOrdinalFrameHandle } from "./frames/NativeOrdinalFrame"
 export { useGestureHandlers } from "./frames/useGestureHandlers"
 export type { GestureCallbacks } from "./frames/useGestureHandlers"
 
