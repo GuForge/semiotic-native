@@ -179,10 +179,17 @@
       "status": "completed",
       "completed_at": "2026-04-05T15:39:44.374Z",
       "duration_ms": 224883
+    },
+    {
+      "agent_id": "ab089130a7c8f8a7f",
+      "agent_type": "oh-my-claudecode:writer",
+      "started_at": "2026-04-05T16:02:28.073Z",
+      "parent_mode": "none",
+      "status": "running"
     }
   ],
-  "total_spawned": 20,
+  "total_spawned": 21,
   "total_completed": 20,
   "total_failed": 0,
-  "last_updated": "2026-04-05T15:39:44.477Z"
+  "last_updated": "2026-04-05T16:02:28.176Z"
 }

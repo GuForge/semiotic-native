@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-04-05T15:39:44.374Z",
+  "updatedAt": "2026-04-05T16:02:28.073Z",
   "missions": [
     {
       "id": "session:518062c3-b669-432b-9cf6-e0dbec2bfdd1:none",
@@ -7,14 +7,14 @@
       "name": "none",
       "objective": "Session mission",
       "createdAt": "2026-04-05T08:27:06.144Z",
-      "updatedAt": "2026-04-05T15:39:44.374Z",
-      "status": "done",
-      "workerCount": 20,
+      "updatedAt": "2026-04-05T16:02:28.073Z",
+      "status": "running",
+      "workerCount": 21,
       "taskCounts": {
-        "total": 20,
+        "total": 21,
         "pending": 0,
         "blocked": 0,
-        "inProgress": 0,
+        "inProgress": 1,
         "completed": 20,
         "failed": 0
       },
@@ -218,25 +218,19 @@
           "latestUpdate": "completed",
           "completedSummary": null,
           "updatedAt": "2026-04-05T15:39:44.374Z"
+        },
+        {
+          "name": "writer:ab08913",
+          "role": "writer",
+          "ownership": "ab089130a7c8f8a7f",
+          "status": "running",
+          "currentStep": null,
+          "latestUpdate": null,
+          "completedSummary": null,
+          "updatedAt": "2026-04-05T16:02:28.073Z"
         }
       ],
       "timeline": [
-        {
-          "id": "session-start:a28d9ec5ae3aee15f:2026-04-05T15:34:00.742Z",
-          "at": "2026-04-05T15:34:00.742Z",
-          "kind": "update",
-          "agent": "general-purpose:a28d9ec",
-          "detail": "started general-purpose:a28d9ec",
-          "sourceKey": "session-start:a28d9ec5ae3aee15f"
-        },
-        {
-          "id": "session-stop:a28d9ec5ae3aee15f:2026-04-05T15:35:33.291Z",
-          "at": "2026-04-05T15:35:33.291Z",
-          "kind": "completion",
-          "agent": "general-purpose:a28d9ec",
-          "detail": "completed",
-          "sourceKey": "session-stop:a28d9ec5ae3aee15f"
-        },
         {
           "id": "session-start:a8b93f8f191d57cda:2026-04-05T15:35:59.491Z",
           "at": "2026-04-05T15:35:59.491Z",
@@ -252,6 +246,14 @@
           "agent": "general-purpose:a8b93f8",
           "detail": "completed",
           "sourceKey": "session-stop:a8b93f8f191d57cda"
+        },
+        {
+          "id": "session-start:ab089130a7c8f8a7f:2026-04-05T16:02:28.073Z",
+          "at": "2026-04-05T16:02:28.073Z",
+          "kind": "update",
+          "agent": "writer:ab08913",
+          "detail": "started writer:ab08913",
+          "sourceKey": "session-start:ab089130a7c8f8a7f"
         }
       ]
     }
